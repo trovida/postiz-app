@@ -239,7 +239,7 @@ export const ShowAllProviders = forwardRef((props, ref) => {
               )}
             </div>
           ) : (
-            <div className="border border-borderPreview rounded-[12px] shadow-previewShadow">
+            <div className="border border-borderPreview rounded-[6px] shadow-previewShadow">
               <GeneralPreviewComponent maximumCharacters={100000000} />
             </div>
           )}

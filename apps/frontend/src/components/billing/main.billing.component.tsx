@@ -498,7 +498,7 @@ export const MainBillingComponent: FC<{
     return (
       <div className="flex flex-col gap-[16px]">
         <div className="text-[20px]">{t('plans', 'Plans')}</div>
-        <div className="flex flex-col items-center gap-[8px] rounded-[8px] bg-newBgColorInner p-[24px] text-center">
+        <div className="flex flex-col items-center gap-[8px] rounded-[6px] bg-newBgColorInner p-[24px] text-center">
           <div className="text-[18px]">
             {t(
               'subscription_managed_by_provider',

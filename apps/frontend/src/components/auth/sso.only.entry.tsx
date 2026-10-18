@@ -31,7 +31,7 @@ export function SsoOnlyEntry({
 
   return (
     <div className="flex flex-col flex-1 gap-[20px]">
-      <h1 className="text-[40px] font-[500] -tracking-[0.8px] text-start">
+      <h1 className="text-[32px] font-[600] -tracking-[0.5px] text-start">
         {t('sso_only_title', 'Social publishing')}
       </h1>
       <p className="text-[14px] text-textItemBlur">
@@ -53,7 +53,7 @@ export function SsoOnlyEntry({
       {!!trovidaUrl && (
         <a
           href={trovidaUrl}
-          className="text-[14px] underline hover:font-bold text-center"
+          className="text-[14px] font-[600] text-[#97360c] underline underline-offset-[3px] min-h-[44px] inline-flex items-center justify-center"
         >
           {t('sso_only_back', 'Back to your Trovida dashboard')}
         </a>

@@ -240,7 +240,7 @@ export const withProvider = function <T extends object>(params: {
         <FormProvider {...form}>
           <div
             className={clsx(
-              'border border-borderPreview rounded-[12px] shadow-previewShadow',
+              'border border-borderPreview rounded-[6px] shadow-previewShadow',
               !current && 'hidden'
             )}
           >
@@ -306,7 +306,7 @@ export const withProvider = function <T extends object>(params: {
                           alt={selectedIntegration?.integration.identifier}
                           width={16}
                           height={16}
-                          className="rounded-[16px] min-w-[16px] min-h-[16px] w-[16px] h-[16px] absolute bottom-0 end-0"
+                          className="rounded-[6px] min-w-[16px] min-h-[16px] w-[16px] h-[16px] absolute bottom-0 end-0"
                           src={`/icons/platforms/${selectedIntegration?.integration.identifier}.png`}
                         />
                       </div>

@@ -72,7 +72,7 @@ export const ThirdPartyMenuComponent: FC<{
       {show && (
         <div
           onClick={(e) => e.stopPropagation()}
-          className={`absolute top-[100%] start-0 p-[8px] px-[20px] bg-fifth flex flex-col gap-[16px] z-[100] rounded-[8px] border border-tableBorder text-nowrap`}
+          className={`absolute top-[100%] start-0 p-[8px] px-[20px] bg-fifth flex flex-col gap-[16px] z-[100] rounded-[6px] border border-tableBorder text-nowrap`}
         >
           <div
             className="flex gap-[12px] items-center"
@@ -158,7 +158,7 @@ export const ThirdPartyComponent = () => {
             <div className="flex-1 flex flex-col gap-[14px]">
               <div
                 className={clsx(
-                  'gap-[16px] flex flex-col relative justify-center rounded-e-[8px]'
+                  'gap-[16px] flex flex-col relative justify-center rounded-e-[6px]'
                 )}
               >
                 {!isLoading && !data?.length ? (

@@ -39,11 +39,11 @@ export const GeneralPreviewComponent: FC<{
       newContent
         .slice(start, end)
         .replace(/\[\[\[([.\s\S]*?)]]]/, (match, match1) => {
-          return `<span class="font-bold font-[arial]" style="color: #ae8afc">${match1}</span>`;
+          return `<span class="font-bold font-[arial]" style="color: #97360c">${match1}</span>`;
         }) +
       `<mark class="bg-red-500" data-tooltip-id="tooltip" data-tooltip-content="This text will be cropped">` +
       newContent.slice(end).replace(/\[\[\[([.\s\S]*?)]]]/, (match, match1) => {
-        return `<span class="font-bold font-[arial]" style="color: #ae8afc">${match1}</span>`;
+        return `<span class="font-bold font-[arial]" style="color: #97360c">${match1}</span>`;
       }) +
       `</mark>`;
 
@@ -121,7 +121,7 @@ export const GeneralPreviewComponent: FC<{
               {!!value?.images?.length && (
                 <div
                   className={clsx(
-                    'w-full rounded-[16px] overflow-hidden mt-[12px]',
+                    'w-full rounded-[6px] overflow-hidden mt-[12px]',
                     value?.images?.length > 3
                       ? 'grid grid-cols-2 gap-[4px]'
                       : 'flex gap-[4px]'

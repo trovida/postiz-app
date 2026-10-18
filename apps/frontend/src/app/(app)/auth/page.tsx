@@ -2,7 +2,6 @@ import { internalFetch } from '@gitroom/helpers/utils/internal.fetch';
 export const dynamic = 'force-dynamic';
 import { Register } from '@gitroom/frontend/components/auth/register';
 import { Metadata } from 'next';
-import { isGeneralServerSide } from '@gitroom/helpers/utils/is.general.server.side';
 import Link from 'next/link';
 import { getT } from '@gitroom/react/translation/get.translation.service.backend';
 import { LoginWithOidc } from '@gitroom/frontend/components/auth/login.with.oidc';
@@ -11,7 +10,7 @@ import { isSsoOnly } from '@gitroom/helpers/utils/sso.only';
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
   return {
-    title: `${isGeneralServerSide() ? 'Postiz' : 'Gitroom'} – ${t('page_title_register', 'Register')}`,
+    title: `${t('social_publishing', 'Social publishing')} · ${isSsoOnly() ? t('page_title_login', 'Sign in') : t('page_title_register', 'Register')}`,
     description: '',
   };
 }

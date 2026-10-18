@@ -286,7 +286,7 @@ export const LinkedinPreview: FC<{
     return { text: finalValue, images: p.image };
   });
   return (
-    <div className="py-[15px] flex flex-col px-[15px] w-full gap-[20px] bg-bgLinkedin rounded-[12px]">
+    <div className="py-[15px] flex flex-col px-[15px] w-full gap-[20px] bg-bgLinkedin rounded-[6px]">
       <div className="flex gap-[8px]">
         <div className="w-[48px] h-[48px]">
           <img

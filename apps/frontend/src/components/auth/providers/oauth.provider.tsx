@@ -7,7 +7,7 @@ import { useVariables } from '@gitroom/react/helpers/variable.context';
 import { useT } from '@gitroom/react/translation/get.transation.service.client';
 export const OauthProvider = () => {
   const fetch = useFetch();
-  const { oauthLogoUrl, oauthDisplayName } = useVariables();
+  const { oauthLogoUrl, oauthDisplayName, trovidaMode } = useVariables();
   const t = useT();
   const gotoLogin = useCallback(async () => {
     try {
@@ -35,17 +35,24 @@ export const OauthProvider = () => {
           gotoLogin();
         }
       }}
-      className={`cursor-pointer flex-1 bg-white h-[44px] rounded-[4px] flex justify-center items-center text-customColor16 gap-[4px]`}
+      className={
+        trovidaMode
+          ? // Trovida: the page's one action, so the one filled rust button.
+            'cursor-pointer flex-1 bg-btnPrimary hover:opacity-90 text-white h-[44px] rounded-[6px] flex justify-center items-center text-[15px] font-[600]'
+          : `cursor-pointer flex-1 bg-white h-[44px] rounded-[4px] flex justify-center items-center text-customColor16 gap-[4px]`
+      }
     >
-      <div>
-        <SafeImage
-          src={oauthLogoUrl || '/icons/generic-oauth.svg'}
-          alt=""
-          width={40}
-          height={40}
-          className="-mt-[7px]"
-        />
-      </div>
+      {!trovidaMode && (
+        <div>
+          <SafeImage
+            src={oauthLogoUrl || '/icons/generic-oauth.svg'}
+            alt=""
+            width={40}
+            height={40}
+            className="-mt-[7px]"
+          />
+        </div>
+      )}
       <div>
         {t('sign_in_with', 'Sign in with')}&nbsp;
         {oauthDisplayName || 'OAuth'}

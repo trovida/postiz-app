@@ -50,7 +50,7 @@ export const InstagramPreview: FC<{
     return { text: finalValue, images: p.image };
   });
   return (
-    <div className="py-[10px] flex flex-col px-[15px] w-full gap-[10px] bg-bgInstagram rounded-[12px]">
+    <div className="py-[10px] flex flex-col px-[15px] w-full gap-[10px] bg-bgInstagram rounded-[6px]">
       <div className="flex gap-[10px] items-center">
         <div className="w-[36px] h-[36px]">
           <img
@@ -65,7 +65,7 @@ export const InstagramPreview: FC<{
       </div>
       {!!renderContent?.[0]?.images?.length ? (
         <SliderComponent
-          className="h-[585px] rounded-[8px] overflow-hidden"
+          className="h-[585px] rounded-[6px] overflow-hidden"
           list={renderContent?.[0]?.images.map((image, index) => (
             <a
               key={`image_${index}`}
@@ -80,7 +80,7 @@ export const InstagramPreview: FC<{
       ) : (
         <div
           style={{ background: 'url(/no-video-youtube.png)' }}
-          className="!bg-cover w-full aspect-[calc(16/9)] rounded-[8px] overflow-hidden"
+          className="!bg-cover w-full aspect-[calc(16/9)] rounded-[6px] overflow-hidden"
         />
       )}
       <div

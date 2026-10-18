@@ -28,6 +28,7 @@ import { NewPost } from '@gitroom/frontend/components/launches/new.post';
 import { useT } from '@gitroom/react/translation/get.transation.service.client';
 import { useIntegrationList } from '@gitroom/frontend/components/launches/helpers/use.integration.list';
 import useCookie from 'react-use-cookie';
+import { useMode } from '@gitroom/frontend/components/layout/use.mode';
 import { Onboarding } from '@gitroom/frontend/components/onboarding/onboarding';
 import { useModals } from '@gitroom/frontend/components/layout/new-modal';
 
@@ -43,36 +44,8 @@ export const SVGLine = () => {
     >
       <path
         d="M0.5 4C0.5 1.79086 2.29086 0 4.5 0V52C2.29086 52 0.5 50.2091 0.5 48V4Z"
-        fill="url(#paint0_linear_1930_1119)"
+        fill="#16120F"
       />
-      <path
-        d="M0.5 4C0.5 1.79086 2.29086 0 4.5 0V52C2.29086 52 0.5 50.2091 0.5 48V4Z"
-        fill="url(#paint1_radial_1930_1119)"
-      />
-      <defs>
-        <linearGradient
-          id="paint0_linear_1930_1119"
-          x1="-7"
-          y1="-27.7727"
-          x2="-2.58929"
-          y2="-28.6843"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop stopColor="#662FDA" />
-          <stop offset="1" stopColor="#5720CB" />
-        </linearGradient>
-        <radialGradient
-          id="paint1_radial_1930_1119"
-          cx="0"
-          cy="0"
-          r="1"
-          gradientUnits="userSpaceOnUse"
-          gradientTransform="translate(1.19333 7.45342) rotate(21.2064) scale(16.1503 188.627)"
-        >
-          <stop stopColor="#8C66FF" />
-          <stop offset="1" stopColor="#8C66FF" stopOpacity="0" />
-        </radialGradient>
-      </defs>
     </svg>
   );
 };
@@ -264,7 +237,7 @@ export const MenuComponent: FC<
           }
         : {})}
       className={clsx(
-        'flex gap-[12px] items-center bg-newBgColorInner hover:bg-boxHover group/profile transition-all rounded-e-[8px]',
+        'flex gap-[12px] items-center bg-newBgColorInner hover:bg-boxHover group/profile transition-all rounded-e-[6px]',
         integration.refreshNeeded && 'cursor-pointer'
       )}
     >
@@ -295,7 +268,7 @@ export const MenuComponent: FC<
         <ImageWithFallback
           fallbackSrc={'/no-picture.jpg'}
           src={integration.picture || '/no-picture.jpg'}
-          className="rounded-[8px] min-w-[36px] min-h-[36px]"
+          className="rounded-[6px] min-w-[36px] min-h-[36px]"
           alt={integration.identifier}
           width={36}
           height={36}
@@ -309,7 +282,7 @@ export const MenuComponent: FC<
         ) : (
           <SafeImage
             src={`/icons/platforms/${integration.identifier}.png`}
-            className="rounded-[8px] absolute z-10 bottom-[5px] -end-[5px] border border-fifth"
+            className="rounded-[6px] absolute z-10 bottom-[5px] -end-[5px] border border-fifth"
             alt={integration.identifier}
             width={18.41}
             height={18.41}
@@ -365,7 +338,7 @@ export const LaunchesComponent = () => {
   const modal = useModals();
   const [reload, setReload] = useState(false);
   const [collapseMenu, setCollapseMenu] = useCookie('collapseMenu', '0');
-  const [mode] = useCookie('mode', 'dark');
+  const [mode] = useMode();
   const { isLoading, data: integrations, mutate } = useIntegrationList();
 
   const totalNonDisabledChannels = useMemo(() => {

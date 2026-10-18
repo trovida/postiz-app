@@ -188,12 +188,12 @@ export const TikTokMusicSelector: FC<{
     <div className="flex flex-col gap-[6px]">
       <div className="text-[14px]">{label}</div>
       {value?.id ? (
-        <div className="flex flex-col gap-[12px] bg-newBgColorInner border-newTableBorder border rounded-[8px] p-[12px]">
+        <div className="flex flex-col gap-[12px] bg-newBgColorInner border-newTableBorder border rounded-[6px] p-[12px]">
           <div className="flex items-center gap-[12px]">
             {!!value.image && (
               <img
                 src={value.image}
-                className="w-[42px] h-[42px] rounded-[8px] object-cover"
+                className="w-[42px] h-[42px] rounded-[6px] object-cover"
               />
             )}
             <div className="flex-1 flex flex-col">
@@ -247,7 +247,7 @@ export const TikTokMusicSelector: FC<{
       ) : !open ? (
         <div>
           <div
-            className="h-[42px] px-[16px] inline-flex items-center cursor-pointer bg-newBgColorInner border-newTableBorder border rounded-[8px] text-[14px]"
+            className="h-[42px] px-[16px] inline-flex items-center cursor-pointer bg-newBgColorInner border-newTableBorder border rounded-[6px] text-[14px]"
             onClick={() => setOpen(true)}
           >
             {t('tiktok_add_music', 'Add music')}
@@ -256,7 +256,7 @@ export const TikTokMusicSelector: FC<{
       ) : (
         <div className="flex flex-col gap-[6px]">
           <div className="flex gap-[6px]">
-            <div className="flex-1 h-[42px] bg-newBgColorInner border-newTableBorder border rounded-[8px] flex items-center">
+            <div className="flex-1 h-[42px] bg-newBgColorInner border-newTableBorder border rounded-[6px] flex items-center">
               <input
                 className="h-full w-full bg-transparent outline-none px-[16px] text-[14px] text-textColor placeholder-textColor"
                 placeholder={t(
@@ -268,7 +268,7 @@ export const TikTokMusicSelector: FC<{
               />
             </div>
             <div
-              className="h-[42px] px-[16px] flex items-center cursor-pointer bg-newBgColorInner border-newTableBorder border rounded-[8px] text-[14px]"
+              className="h-[42px] px-[16px] flex items-center cursor-pointer bg-newBgColorInner border-newTableBorder border rounded-[6px] text-[14px]"
               onClick={() => {
                 stopPreview();
                 setOpen(false);
@@ -277,7 +277,7 @@ export const TikTokMusicSelector: FC<{
               {t('cancel', 'Cancel')}
             </div>
           </div>
-          <div className="max-h-[250px] overflow-y-auto flex flex-col bg-newBgColorInner border-newTableBorder border rounded-[8px]">
+          <div className="max-h-[250px] overflow-y-auto flex flex-col bg-newBgColorInner border-newTableBorder border rounded-[6px]">
             {loading ? (
               <div className="p-[12px] text-[14px] opacity-70">
                 {t('loading', 'Loading...')}
@@ -296,7 +296,7 @@ export const TikTokMusicSelector: FC<{
                   {!!track.image && (
                     <img
                       src={track.image}
-                      className="w-[36px] h-[36px] rounded-[8px] object-cover"
+                      className="w-[36px] h-[36px] rounded-[6px] object-cover"
                     />
                   )}
                   <div className="flex-1 flex flex-col">

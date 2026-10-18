@@ -27,6 +27,7 @@ import { UserDetailDto } from '@gitroom/nestjs-libraries/dtos/users/user.details
 import { EmailNotificationsDto } from '@gitroom/nestjs-libraries/dtos/users/email-notifications.dto';
 import { HttpForbiddenException } from '@gitroom/nestjs-libraries/services/exception.filter';
 import { RealIP } from 'nestjs-real-ip';
+import { isSsoOnly } from '@gitroom/helpers/utils/sso.only';
 import { UserAgent } from '@gitroom/nestjs-libraries/user/user.agent';
 import { TrackEnum } from '@gitroom/nestjs-libraries/user/track.enum';
 import { TrackService } from '@gitroom/nestjs-libraries/track/track.service';
@@ -333,6 +334,16 @@ export class UsersController {
     @Req() req: Request,
     @Res({ passthrough: true }) response: Response
   ) {
+    // Trovida: the account is created and linked from the store's Trovida
+    // dashboard. Deleting it here would orphan stores.postiz_org_id, so the
+    // store owner disconnects from Trovida instead (the UI hides this action).
+    if (isSsoOnly()) {
+      throw new HttpException(
+        'Disconnect social publishing from your Trovida dashboard instead',
+        403
+      );
+    }
+
     const impersonate = req.cookies.impersonate || req.headers.impersonate;
     if (impersonate) {
       throw new HttpException(

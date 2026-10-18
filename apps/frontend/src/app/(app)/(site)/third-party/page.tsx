@@ -3,14 +3,19 @@ import { ThirdPartyComponent } from '@gitroom/frontend/components/third-parties/
 
 export const dynamic = 'force-dynamic';
 import { Metadata } from 'next';
-import { isGeneralServerSide } from '@gitroom/helpers/utils/is.general.server.side';
+import { notFound } from 'next/navigation';
+import { isSsoOnly } from '@gitroom/helpers/utils/sso.only';
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
   return {
-    title: `${isGeneralServerSide() ? 'Postiz' : 'Gitroom'} – ${t('apps', 'Apps')}`,
+    title: `${t('social_publishing', 'Social publishing')} · ${t('apps', 'Apps')}`,
     description: '',
   };
 }
 export default async function Index() {
+  // Trovida: hidden from the nav in Trovida mode (ADD-16); a deep link fails closed.
+  if (isSsoOnly()) {
+    notFound();
+  }
   return <ThirdPartyComponent />;
 }

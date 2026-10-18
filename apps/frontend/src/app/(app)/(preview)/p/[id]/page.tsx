@@ -2,7 +2,6 @@ import { internalFetch } from '@gitroom/helpers/utils/internal.fetch';
 import { sanitizePostContent } from '@gitroom/helpers/utils/sanitize.post.content';
 export const dynamic = 'force-dynamic';
 import { Metadata } from 'next';
-import { isGeneralServerSide } from '@gitroom/helpers/utils/is.general.server.side';
 import SafeImage from '@gitroom/react/helpers/safe.image';
 import Link from 'next/link';
 import { CommentsComponents } from '@gitroom/frontend/components/preview/comments.components';
@@ -20,7 +19,7 @@ dayjs.extend(utc);
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
   return {
-    title: `${isGeneralServerSide() ? 'Postiz' : 'Gitroom'} – ${t('preview', 'Preview')}`,
+    title: `${t('social_publishing', 'Social publishing')} · ${t('preview', 'Preview')}`,
     description: '',
   };
 }
@@ -57,7 +56,7 @@ export default async function Auth(
       organizationId={post[0].organizationId}
     >
       <div className="mx-auto w-full max-w-[1346px] p-[12px] flex flex-col gap-[8px] text-newTextColor">
-        <div className="flex bg-newBgColorInner rounded-[12px] min-h-[80px] px-[20px] py-[12px] items-center gap-[20px] flex-wrap">
+        <div className="flex bg-newBgColorInner rounded-[6px] min-h-[80px] px-[20px] py-[12px] items-center gap-[20px] flex-wrap">
           <Link
             href="/"
             className="flex items-center gap-[10px] text-textColor"
@@ -114,7 +113,7 @@ export default async function Auth(
             {post.map((p: any, index: number) => (
               <div
                 key={String(p.id)}
-                className="bg-newBgColorInner border border-newTableBorder rounded-[12px] p-[20px]"
+                className="bg-newBgColorInner border border-newTableBorder rounded-[6px] p-[20px]"
               >
                 <div className="flex gap-[12px]">
                   <div>
@@ -160,7 +159,7 @@ export default async function Auth(
                           {JSON.parse(p?.image || '[]').map((p: any) => (
                             <div
                               key={p.name}
-                              className="flex-1 rounded-[10px] max-h-[500px] overflow-hidden"
+                              className="flex-1 rounded-[6px] max-h-[500px] overflow-hidden"
                             >
                               <VideoOrImage
                                 isContain={true}
@@ -178,7 +177,7 @@ export default async function Auth(
             ))}
           </div>
           <div className="w-full lg:w-[380px] lg:flex-shrink-0">
-            <div className="bg-newBgColorInner border border-newTableBorder rounded-[12px] p-[20px] lg:sticky lg:top-[12px]">
+            <div className="bg-newBgColorInner border border-newTableBorder rounded-[6px] p-[20px] lg:sticky lg:top-[12px]">
               <CommentsComponents previewId={id} />
             </div>
           </div>

@@ -62,7 +62,7 @@ export const Navbar = ({
             size="sm"
             disabled={!editor}
             onClick={() => editor && onUse(editor)}
-            className="!bg-[#612bd3] !text-white !border-0 hover:!opacity-90 disabled:!opacity-50"
+            className="!bg-btnPrimary !text-white !border-0 hover:!opacity-90 disabled:!opacity-50"
           >
             {t('use_this_media', 'Use this media')}
           </Button>

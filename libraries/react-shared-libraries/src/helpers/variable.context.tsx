@@ -35,6 +35,10 @@ interface VariableContextInterface {
   googleAdsId?: string;
   googleAdsTrialTracking?: string;
   recaptchaSiteKey?: string;
+  // Trovida: this instance serves Trovida stores only (POSTIZ_SSO_ONLY=true).
+  // Light mode only, Trovida branding, owner-irrelevant screens hidden.
+  trovidaMode?: boolean;
+  trovidaDashboardUrl?: string;
 }
 export const VariableContext = createContext({
   stripeClient: '',
@@ -69,6 +73,8 @@ export const VariableContext = createContext({
   sentryDsn: '',
   extensionId: '',
   recaptchaSiteKey: '',
+  trovidaMode: false,
+  trovidaDashboardUrl: '',
 } as VariableContextInterface);
 export const VariableContextComponent: FC<
   VariableContextInterface & {

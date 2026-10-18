@@ -79,13 +79,13 @@ export const YoutubePreview: FC<{
             </div>
           </div>
           <div>
-            <div className="h-[32px] text-[12px] text-newBgColor font-[500] px-[14px] flex justify-center items-center bg-youtubeButton rounded-[16px]">
+            <div className="h-[32px] text-[12px] text-newBgColor font-[500] px-[14px] flex justify-center items-center bg-youtubeButton rounded-[6px]">
               {t('preview_subscribe', 'Subscribe')}
             </div>
           </div>
         </div>
         <div className="gap-[4px] flex items-center text-youtubeSvg">
-          <div className="bg-youtubeBgAction text-[13px] px-[9px] h-[32px] rounded-[16px] flex items-center">
+          <div className="bg-youtubeBgAction text-[13px] px-[9px] h-[32px] rounded-[6px] flex items-center">
             <svg
               className="mr-[9px]"
               xmlns="http://www.w3.org/2000/svg"
@@ -145,7 +145,7 @@ export const YoutubePreview: FC<{
         </div>
       </div>
       <div
-        className="bg-youtubeBgAction rounded-[12px] p-[12px] text-[12px] font-[400] whitespace-pre-line"
+        className="bg-youtubeBgAction rounded-[6px] p-[12px] text-[12px] font-[400] whitespace-pre-line"
         dangerouslySetInnerHTML={{ __html: renderContent?.[0]?.text }}
       />
     </div>

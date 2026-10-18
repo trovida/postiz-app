@@ -19,7 +19,7 @@ interface MenuItemInterface {
 }
 
 export const useMenuItem = () => {
-  const { isGeneral } = useVariables();
+  const { isGeneral, trovidaMode } = useVariables();
   const t = useT();
   const { openModal } = useModals();
 
@@ -155,6 +155,8 @@ export const useMenuItem = () => {
         </svg>
       ),
       path: '/third-party',
+      // Trovida: third-party apps aren't part of the shop-owner surface (ADD-16).
+      hide: trovidaMode,
     },
   ] satisfies MenuItemInterface[] as MenuItemInterface[];
 

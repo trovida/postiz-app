@@ -278,7 +278,7 @@ export const AdminErrorsComponent: FC = () => {
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-[12px] items-end bg-newBgColorInner border border-newTableBorder rounded-[8px] p-[12px]">
+      <div className="flex flex-wrap gap-[12px] items-end bg-newBgColorInner border border-newTableBorder rounded-[6px] p-[12px]">
         <div className="flex flex-col gap-[6px]">
           <div className="text-[12px] opacity-70">
             {t('platform', 'Platform')}
@@ -289,7 +289,7 @@ export const AdminErrorsComponent: FC = () => {
               setPage(0);
               setPlatform(e.target.value);
             }}
-            className="bg-newBgColorInner h-[38px] border border-newTableBorder rounded-[8px] px-[10px] text-[14px] text-textColor min-w-[180px]"
+            className="bg-newBgColorInner h-[38px] border border-newTableBorder rounded-[6px] px-[10px] text-[14px] text-textColor min-w-[180px]"
           >
             <option value="">
               {t('admin_errors_all_platforms', 'All platforms')}
@@ -314,7 +314,7 @@ export const AdminErrorsComponent: FC = () => {
                 if (e.key === 'Enter') onApplyEmail();
               }}
               placeholder="user@example.com"
-              className="bg-newBgColorInner h-[38px] border border-newTableBorder rounded-[8px] px-[10px] text-[14px] text-textColor min-w-[240px]"
+              className="bg-newBgColorInner h-[38px] border border-newTableBorder rounded-[6px] px-[10px] text-[14px] text-textColor min-w-[240px]"
             />
             <Button onClick={onApplyEmail}>{t('apply', 'Apply')}</Button>
           </div>
@@ -342,7 +342,7 @@ export const AdminErrorsComponent: FC = () => {
               setPage(0);
               setLimit(parseInt(e.target.value, 10));
             }}
-            className="bg-newBgColorInner h-[38px] border border-newTableBorder rounded-[8px] px-[10px] text-[14px] text-textColor"
+            className="bg-newBgColorInner h-[38px] border border-newTableBorder rounded-[6px] px-[10px] text-[14px] text-textColor"
           >
             {[10, 20, 50, 100].map((n) => (
               <option key={n} value={n}>
@@ -368,7 +368,7 @@ export const AdminErrorsComponent: FC = () => {
           {t('admin_errors_none_found', 'No errors found.')}
         </div>
       ) : (
-        <div className="border border-newTableBorder rounded-[8px] overflow-hidden">
+        <div className="border border-newTableBorder rounded-[6px] overflow-hidden">
           <div className="grid grid-cols-[170px_120px_220px_1fr_220px] gap-[12px] px-[12px] py-[10px] bg-newBgColorInner text-[12px] uppercase opacity-70 border-b border-newTableBorder">
             <div>{t('admin_errors_created', 'Created')}</div>
             <div>{t('platform', 'Platform')}</div>

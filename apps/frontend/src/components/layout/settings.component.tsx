@@ -35,7 +35,7 @@ import { ApprovedAppsComponent } from '@gitroom/frontend/components/approved-app
 export const SettingsPopup: FC<{
   getRef?: Ref<any>;
 }> = (props) => {
-  const { isGeneral } = useVariables();
+  const { isGeneral, trovidaMode } = useVariables();
   const { getRef } = props;
   const fetch = useFetch();
   const toast = useToaster();
@@ -88,10 +88,12 @@ export const SettingsPopup: FC<{
     const arr = [];
     arr.push({ tab: 'global_settings', label: t('global_settings', 'Global Settings') });
     // Populate tabs based on user permissions
-    if (user?.tier?.team_members && isGeneral) {
+    // Trovida: teams, webhooks, the developer API and approved apps aren't part
+    // of the shop-owner surface (ADD-16), so they're hidden in Trovida mode.
+    if (user?.tier?.team_members && isGeneral && !trovidaMode) {
       arr.push({ tab: 'teams', label: t('teams', 'Teams') });
     }
-    if (user?.tier?.webhooks) {
+    if (user?.tier?.webhooks && !trovidaMode) {
       arr.push({ tab: 'webhooks', label: t('webhooks_1', 'Webhooks') });
     }
     if (user?.tier?.autoPost) {
@@ -103,13 +105,15 @@ export const SettingsPopup: FC<{
     if (user?.tier.current !== 'FREE') {
       arr.push({ tab: 'signatures', label: t('signatures', 'Signatures') });
     }
-    if (user?.tier?.public_api && isGeneral && showLogout) {
+    if (user?.tier?.public_api && isGeneral && showLogout && !trovidaMode) {
       arr.push({ tab: 'api', label: t('developers', 'Developers') });
     }
-    arr.push({ tab: 'approved_apps', label: t('approved_apps', 'Approved Apps') });
+    if (!trovidaMode) {
+      arr.push({ tab: 'approved_apps', label: t('approved_apps', 'Approved Apps') });
+    }
 
     return arr;
-  }, [user, isGeneral, showLogout, t]);
+  }, [user, isGeneral, showLogout, trovidaMode, t]);
 
   useEffect(() => {
     loadProfile();
@@ -123,7 +127,7 @@ export const SettingsPopup: FC<{
             <div
               key={tabKey}
               className={clsx(
-                'cursor-pointer flex items-center gap-[12px] group/profile hover:bg-boxHover rounded-e-[8px]',
+                'cursor-pointer flex items-center gap-[12px] group/profile hover:bg-boxHover rounded-e-[6px]',
                 tabKey === tab && 'bg-boxHover'
               )}
               onClick={() => setTab(tabKey)}
@@ -165,13 +169,13 @@ export const SettingsPopup: FC<{
                   <GlobalSettings />
                 </div>
               )}
-              {tab === 'teams' && !!user?.tier?.team_members && isGeneral && (
+              {tab === 'teams' && !!user?.tier?.team_members && isGeneral && !trovidaMode && (
                 <div>
                   <TeamsComponent />
                 </div>
               )}
 
-              {tab === 'webhooks' && !!user?.tier?.webhooks && (
+              {tab === 'webhooks' && !!user?.tier?.webhooks && !trovidaMode && (
                 <div>
                   <Webhooks />
                 </div>
@@ -198,13 +202,14 @@ export const SettingsPopup: FC<{
               {tab === 'api' &&
                 !!user?.tier?.public_api &&
                 isGeneral &&
-                showLogout && (
+                showLogout &&
+                !trovidaMode && (
                   <div>
                     <PublicComponent />
                   </div>
                 )}
 
-              {tab === 'approved_apps' && (
+              {tab === 'approved_apps' && !trovidaMode && (
                 <div>
                   <ApprovedAppsComponent />
                 </div>

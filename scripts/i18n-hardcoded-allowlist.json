@@ -77,6 +77,16 @@
       "file": "apps/frontend/src/components/settings/github.component.tsx",
       "text": "GitHub",
       "reason": "brand name"
+    },
+    {
+      "file": "apps/frontend/src/components/new-layout/logo.tsx",
+      "text": "Trovida",
+      "reason": "brand name (do-not-translate in every Trovida locale); the Trovida mark that replaces the Postiz logo"
+    },
+    {
+      "file": "apps/frontend/src/components/ui/logo-text.component.tsx",
+      "text": "Trovida",
+      "reason": "brand name (do-not-translate in every Trovida locale); the Trovida mark that replaces the Postiz logo"
     }
   ]
 }

@@ -671,7 +671,7 @@ const AddAnnouncementModal: FC<{ close: () => void }> = ({ close }) => {
           {t('announcement_description', 'Description')}
         </label>
         <textarea
-          className="bg-input border border-tableBorder rounded-[8px] p-[10px] text-newTextColor min-h-[120px] outline-none resize-y"
+          className="bg-input border border-tableBorder rounded-[6px] p-[10px] text-newTextColor min-h-[120px] outline-none resize-y"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           placeholder={t(
@@ -689,7 +689,7 @@ const AddAnnouncementModal: FC<{ close: () => void }> = ({ close }) => {
             <div
               key={opt.value}
               onClick={() => setColor(opt.value)}
-              className={`flex-1 text-center py-[8px] rounded-[8px] text-white text-[13px] cursor-pointer transition-opacity ${opt.className} ${
+              className={`flex-1 text-center py-[8px] rounded-[6px] text-white text-[13px] cursor-pointer transition-opacity ${opt.className} ${
                 color === opt.value ? 'opacity-100 ring-2 ring-white' : 'opacity-40'
               }`}
             >
@@ -1094,7 +1094,7 @@ export const Impersonate = () => {
   }, [data]);
   return (
     <div>
-      <div className="bg-forth h-[52px] flex justify-center items-center border-input border rounded-[8px] text-white">
+      <div className="bg-forth h-[52px] flex justify-center items-center border-input border rounded-[6px] text-white">
         <div
           className={`relative flex flex-col ${
             user?.impersonate ? 'w-full px-[20px]' : 'w-[600px]'

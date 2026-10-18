@@ -10,12 +10,30 @@ import { TestimonialComponent } from '@gitroom/frontend/components/auth/testimon
 import { LogoTextComponent } from '@gitroom/frontend/components/ui/logo-text.component';
 import { MantineWrapper } from '@gitroom/react/helpers/mantine.wrapper';
 import { Toaster } from '@gitroom/react/toaster/toaster';
+import { isSsoOnly } from '@gitroom/helpers/utils/sso.only';
 const ReturnUrlComponent = loadDynamic(() => import('./return.url.component'));
 export default async function AuthLayout({
   children,
 }: {
   children: ReactNode;
 }) {
+  // Trovida: in SSO-only mode this page is the entry every store owner lands
+  // on, so it gets the Trovida look: a light card, no Postiz marketing panel.
+  if (isSsoOnly()) {
+    return (
+      <MantineWrapper>
+        <Toaster />
+        <div className="bg-newSettings flex flex-1 min-h-screen w-screen items-center justify-center p-[16px] text-newTextColor">
+          <ReturnUrlComponent />
+          <div className="w-full max-w-[440px] bg-newBgColorInner border border-newBorder rounded-[6px] p-[32px] flex flex-col gap-[24px]">
+            <LogoTextComponent />
+            <div className="flex">{children}</div>
+          </div>
+        </div>
+      </MantineWrapper>
+    );
+  }
+
   const t = await getT();
   // The testimonials are real customers' attributed quotes, in English. They are
   // not translated (that would put words in their mouths), so they are shown
@@ -37,7 +55,7 @@ export default async function AuthLayout({
       <div className="bg-[#0E0E0E] flex flex-1 p-[12px] gap-[12px] min-h-screen w-screen text-white">
         {/*<style>{`html, body {overflow-x: hidden;}`}</style>*/}
         <ReturnUrlComponent />
-        <div className="flex flex-col py-[40px] px-[20px] flex-1 lg:w-[600px] lg:flex-none rounded-[12px] text-white p-[12px] bg-[#1A1919]">
+        <div className="flex flex-col py-[40px] px-[20px] flex-1 lg:w-[600px] lg:flex-none rounded-[6px] text-white p-[12px] bg-[#1A1919]">
           <div className="w-full max-w-[440px] mx-auto justify-center gap-[20px] h-full flex flex-col text-white">
             <LogoTextComponent />
             <div className="flex">{children}</div>
@@ -46,7 +64,7 @@ export default async function AuthLayout({
         <div className="text-[36px] flex-1 pt-[88px] hidden lg:flex flex-col items-center">
           <div className="text-center whitespace-pre-line">
             {heroBefore}
-            <span className="text-[42px] text-[#FC69FF]">20,000+</span>
+            <span className="text-[42px] text-newTextColor">20,000+</span>
             {heroAfter}
           </div>
           {showTestimonials && <TestimonialComponent />}

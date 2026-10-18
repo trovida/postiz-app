@@ -75,16 +75,12 @@ export const AgentChat: FC = () => {
             className="w-full h-full"
             labels={{
               title: t('your_assistant', 'Your Assistant'),
-              initial: t('agent_welcome_message', `Hello, I am your Postiz agent 🙌🏻.
-              
-I can schedule a post or multiple posts to multiple channels and generate pictures and videos.
+              initial: t(
+                'agent_welcome_message',
+                `Hi, I can draft posts for your store and schedule them to your channels.
 
-You can select the channels you want to use from the left menu.
-
-You can see your previous conversations from the right menu.
-
-You can also use me as an MCP Server, check Settings >> Public API
-`),
+Pick the channels on the left, then tell me what you'd like to post.`
+              ),
             }}
             UserMessage={Message}
             Input={NewInput}
@@ -165,7 +161,7 @@ const Message: FC<UserMessageProps> = (props) => {
 
     return text
       .replace(/Video: (http.*mp4\n)/g, (match, p1) => {
-        return `<video controls class="h-[150px] w-[150px] rounded-[8px] mb-[10px]"><source src="${p1.trim()}" type="video/mp4">Your browser does not support the video tag.</video>`;
+        return `<video controls class="h-[150px] w-[150px] rounded-[6px] mb-[10px]"><source src="${p1.trim()}" type="video/mp4">Your browser does not support the video tag.</video>`;
       })
       .replace(/Image: (http.*\n)/g, (match, p1) => {
         return `<img src="${p1.trim()}" class="h-[150px] w-[150px] max-w-full border border-newBgColorInner" />`;
@@ -266,7 +262,7 @@ const NewInput: FC<InputProps> = (props) => {
       }}
     >
       {dragging && (
-        <div className="pointer-events-none absolute inset-0 z-[40] flex items-center justify-center rounded-[8px] border-2 border-dashed border-[#612bd3] bg-black/50 text-[14px] text-white">
+        <div className="pointer-events-none absolute inset-0 z-[40] flex items-center justify-center rounded-[6px] border-2 border-dashed border-newTextColor bg-black/50 text-[14px] text-white">
           {t('drop_to_attach', 'Drop images or videos to attach')}
         </div>
       )}

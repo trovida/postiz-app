@@ -48,8 +48,11 @@ export const Button: FC<
       className={clsx(
         (props.disabled || loading) && 'opacity-50 pointer-events-none',
         `${
-          secondary ? 'bg-third' : 'bg-forth text-white'
-        } px-[24px] h-[40px] cursor-pointer items-center justify-center flex relative`,
+          secondary
+            ? // Trovida: a secondary reads as an outline, not a second fill.
+              'bg-third text-newTextColor ring-[1.5px] ring-inset ring-newTextColor'
+            : 'bg-forth text-white'
+        } px-[24px] h-[40px] rounded-[6px] cursor-pointer items-center justify-center flex relative`,
         props?.className
       )}
     >

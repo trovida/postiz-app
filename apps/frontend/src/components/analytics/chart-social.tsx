@@ -4,7 +4,7 @@ import { FC, useEffect, useMemo, useRef } from 'react';
 import DrawChart from 'chart.js/auto';
 import { TotalList } from '@gitroom/frontend/components/analytics/stars.and.forks.interface';
 import { chunk } from 'lodash';
-import useCookie from 'react-use-cookie';
+import { useMode } from '@gitroom/frontend/components/layout/use.mode';
 import { useT } from '@gitroom/react/translation/get.transation.service.client';
 
 function mergeDataPoints(data: TotalList[], numPoints: number): TotalList[] {
@@ -22,7 +22,7 @@ export const ChartSocial: FC<{
   color?: 'purple' | 'green' | 'blue';
 }> = (props) => {
   const { data, color = 'purple' } = props;
-  const [mode] = useCookie('mode', 'dark');
+  const [mode] = useMode();
   const t = useT();
 
   const list = useMemo(() => {

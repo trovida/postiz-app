@@ -113,7 +113,7 @@ const TikTokSettings: FC<{
     <div className="flex flex-col">
       {/*<CheckTikTokValidity picture={props?.values?.[0]?.image?.[0]?.path} />*/}
       {tiktokRestrictionNotice && (
-        <div className="bg-tableBorder p-[10px] mb-[18px] rounded-[10px] flex gap-[10px] items-start text-[13px] text-balance">
+        <div className="bg-tableBorder p-[10px] mb-[18px] rounded-[6px] flex gap-[10px] items-start text-[13px] text-balance">
           <div className="shrink-0 mt-[2px]">
             <svg
               width="20"
@@ -278,7 +278,7 @@ const TikTokSettings: FC<{
             })}
           />
           {disclose && (
-            <div className="bg-tableBorder p-[10px] mt-[10px] rounded-[10px] flex gap-[20px] items-center">
+            <div className="bg-tableBorder p-[10px] mt-[10px] rounded-[6px] flex gap-[20px] items-center">
               <div>
                 <svg
                   width="24"

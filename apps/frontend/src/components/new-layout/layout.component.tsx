@@ -2,7 +2,7 @@
 
 import React, { ReactNode, useCallback, useEffect } from 'react';
 import { Logo } from '@gitroom/frontend/components/new-layout/logo';
-import { Plus_Jakarta_Sans } from 'next/font/google';
+import { Inter_Tight } from 'next/font/google';
 const ModeComponent = dynamic(
   () => import('@gitroom/frontend/components/layout/mode.component'),
   {
@@ -43,17 +43,21 @@ import { AttachToFeedbackIcon } from '@gitroom/frontend/components/new-layout/se
 import { FirstBillingComponent } from '@gitroom/frontend/components/billing/first.billing.component';
 import { TrialTracker } from '@gitroom/frontend/components/layout/gtm.component';
 import { setSentryUser } from '@gitroom/react/sentry/initialize.sentry.client';
+import { useT } from '@gitroom/react/translation/get.transation.service.client';
 
-const jakartaSans = Plus_Jakarta_Sans({
-  weight: ['600', '500', '700'],
-  style: ['normal', 'italic'],
+// Trovida: Inter Tight, Trovida's body font (ruling 3, 2026-10-17).
+const interTight = Inter_Tight({
+  weight: ['400', '500', '600', '700'],
   subsets: ['latin'],
+  variable: '--font-inter-tight',
 });
 
 export const LayoutComponent = ({ children }: { children: ReactNode }) => {
   const fetch = useFetch();
 
-  const { backendUrl, billingEnabled, isGeneral } = useVariables();
+  const { backendUrl, billingEnabled, isGeneral, trovidaMode, trovidaDashboardUrl } =
+    useVariables();
+  const t = useT();
 
   // Feedback icon component attaches Sentry feedback to a top-bar icon when DSN is present
   const searchParams = useSearchParams();
@@ -99,7 +103,7 @@ export const LayoutComponent = ({ children }: { children: ReactNode }) => {
             <div
               className={clsx(
                 'flex flex-col min-h-screen min-w-screen text-newTextColor p-[12px]',
-                jakartaSans.className
+                interTight.className, interTight.variable
               )}
             >
               <div>{user?.admin ? <Impersonate /> : <div />}</div>
@@ -110,7 +114,7 @@ export const LayoutComponent = ({ children }: { children: ReactNode }) => {
                   <AnnouncementBanner />
                   <div className="flex-1 flex gap-[8px]">
                     <Support />
-                    <div className="flex flex-col bg-newBgColorInner w-[80px] rounded-[12px]">
+                    <div className="flex flex-col bg-newBgColorInner w-[80px] rounded-[6px] border border-newBorder">
                       <div
                         id="left-menu"
                         className={clsx(
@@ -124,19 +128,32 @@ export const LayoutComponent = ({ children }: { children: ReactNode }) => {
                         </div>
                       </div>
                     </div>
-                    <div className="flex-1 bg-newBgLineColor rounded-[12px] overflow-hidden flex flex-col gap-[1px] blurMe">
+                    <div className="flex-1 bg-newBgLineColor rounded-[6px] border border-newBorder overflow-hidden flex flex-col gap-[1px] blurMe">
                       <div className="flex bg-newBgColorInner h-[80px] px-[20px] items-center">
-                        <div className="text-[24px] font-[600] flex flex-1">
+                        <div className="text-[24px] font-[600] flex flex-1 items-center gap-[20px]">
                           <Title />
+                          {trovidaMode && !!trovidaDashboardUrl && (
+                            // Trovida: the way back to the owner dashboard (ADD-14).
+                            <a
+                              href={trovidaDashboardUrl}
+                              className="text-[14px] font-[600] text-[#97360c] underline underline-offset-[3px] min-h-[44px] inline-flex items-center"
+                            >
+                              ← {t('back_to_trovida', 'Back to your Trovida dashboard')}
+                            </a>
+                          )}
                         </div>
                         <div className="flex gap-[20px] text-textItemBlur">
                           <StreakComponent />
                           <div className="w-[1px] h-[20px] bg-blockSeparator" />
                           <OrganizationSelector />
-                          <div className="hover:text-newTextColor">
-                            <ModeComponent />
-                          </div>
-                          <div className="w-[1px] h-[20px] bg-blockSeparator" />
+                          {!trovidaMode && (
+                            <>
+                              <div className="hover:text-newTextColor">
+                                <ModeComponent />
+                              </div>
+                              <div className="w-[1px] h-[20px] bg-blockSeparator" />
+                            </>
+                          )}
                           <LanguageComponent />
                           <ChromeExtensionComponent />
                           <div className="w-[1px] h-[20px] bg-blockSeparator" />

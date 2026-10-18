@@ -32,7 +32,7 @@ export const FarcasterProvider = () => {
   return (
     <div
       onClick={open}
-      className={`cursor-pointer bg-white h-[52px] flex-1 rounded-[10px] flex justify-center items-center text-[#0E0E0E] gap-[5px]`}
+      className={`cursor-pointer bg-white h-[52px] flex-1 rounded-[6px] flex justify-center items-center text-[#0E0E0E] gap-[5px]`}
     >
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -185,7 +185,7 @@ export const FarcasterApproval: FC<{
       <img
         src={qrCode}
         alt=""
-        className="w-[200px] h-[200px] rounded-[8px] bg-white"
+        className="w-[200px] h-[200px] rounded-[6px] bg-white"
       />
       <div className="max-w-[400px]">
         {t(

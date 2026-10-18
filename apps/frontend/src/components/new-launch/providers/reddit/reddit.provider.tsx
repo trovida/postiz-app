@@ -46,13 +46,13 @@ const RenderRedditComponent: FC<{
       );
     case 'link':
       return (
-        <div className="h-[375px] bg-primary rounded-[16px] flex justify-center items-center">
+        <div className="h-[375px] bg-primary rounded-[6px] flex justify-center items-center">
           {t('link', 'Link')}
         </div>
       );
     case 'media':
       return (
-        <div className="h-[375px] bg-primary rounded-[16px] flex justify-center items-center">
+        <div className="h-[375px] bg-primary rounded-[6px] flex justify-center items-center">
           {!!images?.length &&
             images.map((image, index) => (
               <a
@@ -142,7 +142,7 @@ const RedditPreview: FC = (props) => {
                         className="rounded-full absolute -end-[5px] -bottom-[5px] z-[2]"
                       />
                     </div>
-                    <div className="flex-1 flex flex-col leading-[16px] w-full pe-[64px] pb-[8px] rounded-[8px]">
+                    <div className="flex-1 flex flex-col leading-[16px] w-full pe-[64px] pb-[8px] rounded-[6px]">
                       <div className="text-[14px] font-[600]">
                         {integration?.name}
                       </div>

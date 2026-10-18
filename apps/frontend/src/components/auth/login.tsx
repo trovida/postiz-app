@@ -118,7 +118,7 @@ export function Login() {
                 />
               </div>
               {notActivated && (
-                <div className="bg-amber-500/10 border border-amber-500/30 rounded-[10px] p-4 mb-4">
+                <div className="bg-amber-500/10 border border-amber-500/30 rounded-[6px] p-4 mb-4">
                   <p className="text-amber-400 text-sm mb-2">
                     {t(
                       'account_not_activated',
@@ -137,7 +137,7 @@ export function Login() {
                 <div className="w-full flex">
                   <Button
                     type="submit"
-                    className="flex-1 rounded-[10px] !h-[52px]"
+                    className="flex-1 rounded-[6px] !h-[52px]"
                     loading={loading}
                   >
                     {t('sign_in_1', 'Sign in')}

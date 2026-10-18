@@ -167,7 +167,7 @@ export const PostSelector: FC<{
                       <div
                         onClick={select(p.id)}
                         className={clsx(
-                          'cursor-pointer overflow-hidden flex gap-[20px] flex-col w-[200px] h-[200px] text-ellipsis p-3 border border-tableBorder rounded-[8px] hover:bg-primary',
+                          'cursor-pointer overflow-hidden flex gap-[20px] flex-col w-[200px] h-[200px] text-ellipsis p-3 border border-tableBorder rounded-[6px] hover:bg-primary',
                           current === p.id ? 'bg-primary' : 'bg-secondary'
                         )}
                         key={p.id}

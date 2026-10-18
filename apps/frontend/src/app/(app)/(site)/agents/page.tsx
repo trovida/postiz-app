@@ -5,7 +5,7 @@ import { redirect } from 'next/navigation';
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
   return {
-    title: t('postiz_agent_page_title', 'Postiz - Agent'),
+    title: t('postiz_agent_page_title', 'Social publishing · AI assistant'),
     description: '',
   };
 }

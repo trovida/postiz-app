@@ -123,7 +123,7 @@ export const FacebookPreview: FC<{
     return { text: finalValue, images: p.image };
   });
   return (
-    <div className="py-[15px] flex flex-col px-[15px] w-full gap-[20px] bg-bgFacebook rounded-[12px]">
+    <div className="py-[15px] flex flex-col px-[15px] w-full gap-[20px] bg-bgFacebook rounded-[6px]">
       <div className="flex gap-[8px]">
         <div className="w-[36px] h-[36px]">
           <img
@@ -292,7 +292,7 @@ export const FacebookPreview: FC<{
                   />
                 </div>
                 <div className="flex flex-col gap-[6px] min-w-[150px]">
-                  <div className="flex flex-col gap-[4px] bg-bgCommentFacebook py-[8px] px-[12px] rounded-[12px]">
+                  <div className="flex flex-col gap-[4px] bg-bgCommentFacebook py-[8px] px-[12px] rounded-[6px]">
                     <div className="flex flex-col">
                       <div className="flex items-center gap-[6px]">
                         <div className="text-[13px] font-[500]">

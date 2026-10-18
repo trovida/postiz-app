@@ -52,12 +52,12 @@ export const GmbContinue = withContinueProvider<GmbItem, GmbSelection>({
       <div className="flex justify-center">
         {item.picture?.data?.url ? (
           <img
-            className="w-[80px] h-[80px] object-cover rounded-[8px]"
+            className="w-[80px] h-[80px] object-cover rounded-[6px]"
             src={item.picture.data.url}
             alt={item.name}
           />
         ) : (
-          <div className="w-[80px] h-[80px] bg-input rounded-[8px] flex items-center justify-center">
+          <div className="w-[80px] h-[80px] bg-input rounded-[6px] flex items-center justify-center">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="40"

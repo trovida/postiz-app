@@ -571,7 +571,7 @@
   "select_channels": "チャンネルを選択",
   "start_a_new_chat": "新しいチャットを開始",
   "your_assistant": "あなたのアシスタント",
-  "agent_welcome_message": "こんにちは、私はあなたのPostizエージェントです🙌🏻。\n\n複数のチャンネルに投稿や複数の投稿をスケジュールしたり、画像や動画を生成したりできます。\n\n左側のメニューから使用したいチャンネルを選択できます。\n\n右側のメニューから過去の会話を見ることができます。\n\nまた、私をMCPサーバーとしても利用できます。設定 >> パブリックAPI をご確認ください。",
+  "agent_welcome_message": "こんにちは。お店の投稿を下書きして、各チャンネルに予約できます。\n\n左側でチャンネルを選んでから、投稿したい内容を教えてください。",
   "last_github_trending": "最新のGitHubトレンド",
   "next_predicted_github_trending": "次に予測されるGitHubトレンド",
   "repository": "リポジトリ",
@@ -674,7 +674,7 @@
   "updated_successfully": "更新に成功しました",
   "create_post_title": "投稿を作成",
   "post_preview": "投稿プレビュー",
-  "check_circles_above": "上の円を確認してください",
+  "check_circles_above": "続けるにはチャンネルを選んでください",
   "create_output": "出力を作成",
   "assistant_initial_message": "こんにちは！あなたのSNS投稿をブラッシュアップするお手伝いができます。",
   "no_longer_global_mode": "グローバルモードを終了しました",
@@ -801,7 +801,7 @@
   "no_published_posts": "公開済みの投稿はありません",
   "page_x_of_y": "{{current}} / {{total}} ページ",
   "logo_alt": "ロゴ",
-  "postiz_agent_page_title": "Postiz - エージェント",
+  "postiz_agent_page_title": "ソーシャル投稿 · AIアシスタント",
   "error": "エラー",
   "auth_hero_headline": "{{amount}}人以上の事業者が\nPostizでSNSでの存在感を高めています",
   "login_required_wizard_api_code": "ウィザードでAPIコードを生成するにはログインしてください",
@@ -1492,5 +1492,7 @@
   "sso_only_body": "ソーシャル投稿はTrovidaダッシュボードの機能です。続けるにはTrovidaアカウントでログインしてください。",
   "sso_only_redirecting": "ログインのためTrovidaに移動しています…",
   "sso_only_back": "Trovidaダッシュボードに戻る",
-  "sso_only_failed": "ログインできませんでした。Trovidaダッシュボードからソーシャル投稿を開いて、もう一度お試しください。"
+  "sso_only_failed": "ログインできませんでした。Trovidaダッシュボードからソーシャル投稿を開いて、もう一度お試しください。",
+  "social_publishing": "ソーシャル投稿",
+  "back_to_trovida": "Trovidaのダッシュボードに戻る"
 }

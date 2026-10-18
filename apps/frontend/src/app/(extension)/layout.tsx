@@ -4,15 +4,16 @@ import 'react-tooltip/dist/react-tooltip.css';
 import '@copilotkit/react-ui/styles.css';
 import LayoutContext from '@gitroom/frontend/components/layout/layout.context';
 import { ReactNode } from 'react';
-import { Plus_Jakarta_Sans } from 'next/font/google';
+import { Inter_Tight } from 'next/font/google';
 import clsx from 'clsx';
 import { VariableContextComponent } from '@gitroom/react/helpers/variable.context';
 import UtmSaver from '@gitroom/helpers/utils/utm.saver';
 
-const jakartaSans = Plus_Jakarta_Sans({
-  weight: ['600', '500'],
-  style: ['normal', 'italic'],
+// Trovida: Inter Tight, Trovida's body font (ruling 3, 2026-10-17).
+const interTight = Inter_Tight({
+  weight: ['400', '500', '600', '700'],
   subsets: ['latin'],
+  variable: '--font-inter-tight',
 });
 
 export default async function AppLayout({ children }: { children: ReactNode }) {
@@ -22,7 +23,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
         <link rel="icon" href="/favicon.ico" sizes="any" />
       </head>
       <body
-        className={clsx(jakartaSans.className, 'dark text-primary !bg-primary')}
+        className={clsx(interTight.className, interTight.variable, 'light text-newTextColor !bg-primary')}
       >
         <VariableContextComponent
           language="en"

@@ -372,7 +372,7 @@ const ThreadCard: FC<{
       onMouseEnter={() => !resolved && setHoveredThread(comment.id)}
       onMouseLeave={() => setHoveredThread(null)}
       className={clsx(
-        'flex flex-col gap-[8px] rounded-[8px] border p-[12px] transition-colors',
+        'flex flex-col gap-[8px] rounded-[6px] border p-[12px] transition-colors',
         resolved && 'opacity-50',
         flash || hoveredThread === comment.id || activeThread?.id === comment.id
           ? 'border-btnPrimary'

@@ -4,7 +4,7 @@ import { Agent } from '@gitroom/frontend/components/agents/agent';
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
   return {
-    title: t('postiz_agent_page_title', 'Postiz - Agent'),
+    title: t('postiz_agent_page_title', 'Social publishing · AI assistant'),
     description: 'agents',
   };
 }

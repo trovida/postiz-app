@@ -118,7 +118,7 @@ const GmbSettings: FC = () => {
         )}
 
       {topicType === 'EVENT' && (
-        <div className="flex flex-col gap-[10px] mt-[10px] p-[15px] border border-input rounded-[8px]">
+        <div className="flex flex-col gap-[10px] mt-[10px] p-[15px] border border-input rounded-[6px]">
           <div className="text-[14px] font-medium mb-[5px]">
             {t('gmb_event_details', 'Event Details')}
           </div>
@@ -151,7 +151,7 @@ const GmbSettings: FC = () => {
       )}
 
       {topicType === 'OFFER' && (
-        <div className="flex flex-col gap-[10px] mt-[10px] p-[15px] border border-input rounded-[8px]">
+        <div className="flex flex-col gap-[10px] mt-[10px] p-[15px] border border-input rounded-[6px]">
           <div className="text-[14px] font-medium mb-[5px]">
             {t('gmb_offer_details', 'Offer Details')}
           </div>

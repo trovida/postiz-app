@@ -7,6 +7,7 @@ import { OrganizationService } from '@gitroom/nestjs-libraries/database/prisma/o
 import { AuthService as AuthChecker } from '@gitroom/helpers/auth/auth.service';
 import { AuthProviderManager } from '@gitroom/backend/services/auth/providers/providers.manager';
 import dayjs from 'dayjs';
+import { ProviderUser } from '@gitroom/backend/services/auth/providers.interface';
 import { NotificationService } from '@gitroom/nestjs-libraries/database/prisma/notifications/notification.service';
 import { ForgotReturnPasswordDto } from '@gitroom/nestjs-libraries/dtos/auth/forgot-return.password.dto';
 import { EmailService } from '@gitroom/nestjs-libraries/services/email.service';
@@ -104,7 +105,7 @@ export class AuthService {
       return { addedOrg: false, jwt: await this.jwt(user) };
     }
 
-    const user = await this.loginOrRegisterProvider(
+    const { user, orgId } = await this.loginOrRegisterProvider(
       provider,
       body as CreateOrgUserDto,
       ip,
@@ -119,6 +120,9 @@ export class AuthService {
             addToOrg.orgId,
             addToOrg.role
           )
+        : // Trovida SSO: open the organisation of the store this sign-in is for.
+        orgId
+        ? ({ organizationId: orgId } as const)
         : false;
     return { addedOrg, jwt: await this.jwt(user) };
   }
@@ -163,8 +167,13 @@ export class AuthService {
       provider
     );
     if (user) {
-      await this.reportLogin(providerInstance, body.providerToken, user.id);
-      return user;
+      const orgId = await this.reportLogin(
+        providerInstance,
+        body.providerToken,
+        user.id,
+        providerUser
+      );
+      return { user, orgId };
     }
 
     if (!(await this.canRegister(provider))) {
@@ -202,7 +211,7 @@ export class AuthService {
       // Don't fail registration if postRegistration fails
     }
 
-    return create.users[0].user;
+    return { user: create.users[0].user, orgId: undefined };
   }
 
   private async _track(
@@ -357,36 +366,85 @@ export class AuthService {
     if (checkExists) {
       // The web sign-in path for a returning user ends here, never reaching
       // loginOrRegisterProvider, so the login hook has to fire here too.
-      await this.reportLogin(providerInstance, token, checkExists.id);
-      return { jwt: await this.jwt(checkExists) };
+      const orgId = await this.reportLogin(
+        providerInstance,
+        token,
+        checkExists.id,
+        user
+      );
+      return { jwt: await this.jwt(checkExists), orgId };
     }
 
     return { token };
   }
 
-  // Trovida: re-report the user's org (and its API key) on every sign-in, so a
-  // key rotated in Postiz reaches Trovida, and a merchant's second store (same
-  // provider user, no new org) gets linked too. Best-effort: never fails the
-  // login.
+  // Trovida: report the organisation for the store this sign-in is for, and
+  // return it so the controller opens it (showorg). Best-effort: never fails
+  // the login.
+  //
+  // I34 (2026-11-05): this used to report the user's first organisation on
+  // every sign-in, so a merchant's second store, or a second person in the
+  // same browser, got linked to another store's organisation and API key.
   private async reportLogin(
     providerInstance: any,
     providerToken: string,
-    userId: string
-  ) {
+    userId: string,
+    providerUser?: ProviderUser | false
+  ): Promise<string | undefined> {
     if (!providerInstance?.postLogin) {
-      return;
+      return undefined;
     }
     try {
-      const orgs = await this._organizationService.getOrgsByUserId(userId);
-      const org = orgs.find((o: any) =>
-        o.users?.some((u: any) => u.role === 'SUPERADMIN' && !u.disabled)
+      const org = await this.orgForSignIn(
+        userId,
+        providerUser || undefined
       );
       if (org) {
         await providerInstance.postLogin(providerToken, org.id, org.apiKey);
+        return org.id;
       }
     } catch (err) {
       // Don't fail login if postLogin fails
     }
+    return undefined;
+  }
+
+  /**
+   * Which organisation a Trovida sign-in opens:
+   *  - the store is linked: that organisation, if this user belongs to it;
+   *    otherwise none (Trovida refuses a wrong link anyway);
+   *  - the store has no organisation (null): a new one for this user, named
+   *    after the store;
+   *  - Trovida didn't say (undefined): none, so nothing is created or linked;
+   *  - no store at all (an older Trovida): the user's first organisation, as
+   *    before.
+   */
+  private async orgForSignIn(
+    userId: string,
+    providerUser?: ProviderUser
+  ): Promise<{ id: string; apiKey: string | null } | null> {
+    const orgs = await this._organizationService.getOrgsByUserId(userId);
+    const active = (o: any) => o.users?.some((u: any) => !u.disabled);
+    if (!providerUser?.storeId) {
+      return (
+        orgs.find((o: any) =>
+          o.users?.some((u: any) => u.role === 'SUPERADMIN' && !u.disabled)
+        ) ?? null
+      );
+    }
+    if (providerUser.linkedOrgId) {
+      return (
+        orgs.find((o: any) => o.id === providerUser.linkedOrgId && active(o)) ??
+        null
+      );
+    }
+    if (providerUser.linkedOrgId === null) {
+      return this._organizationService.createOrgForUser(
+        userId,
+        providerUser.storeName || 'My store'
+      );
+    }
+    return null;
   }
 
   private async jwt(user: User) {

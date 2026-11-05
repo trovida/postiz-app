@@ -348,7 +348,7 @@ export class AuthController {
       return response.status(400).send('Invalid request');
     }
 
-    const { jwt, token } = await this._authService.checkExists(
+    const { jwt, token, orgId } = await this._authService.checkExists(
       provider,
       code,
       redirect_uri,
@@ -374,6 +374,26 @@ export class AuthController {
 
     if (process.env.NOT_SECURED) {
       response.header('auth', jwt);
+    }
+
+    // Trovida SSO: open the organisation of the store this sign-in is for
+    // (I34). Without it, a previous session's showorg (another store's
+    // organisation) would stay selected.
+    if (orgId) {
+      response.cookie('showorg', orgId, {
+        domain: getCookieUrlFromDomain(process.env.FRONTEND_URL!),
+        ...(!process.env.NOT_SECURED
+          ? {
+              secure: true,
+              httpOnly: true,
+              sameSite: 'none',
+            }
+          : {}),
+        expires: new Date(Date.now() + 1000 * 60 * 60 * 24 * 365),
+      });
+      if (process.env.NOT_SECURED) {
+        response.header('showorg', orgId);
+      }
     }
 
     response.header('reload', 'true');

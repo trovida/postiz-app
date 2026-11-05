@@ -131,6 +131,37 @@ export async function proxy(request: NextRequest) {
     );
   }
 
+  // Trovida SSO (I34): /auth?sso=1 always starts a fresh Trovida sign-in.
+  // Reusing an existing Postiz session opened whatever organisation that
+  // session had (another store's, or another person's) without asking
+  // Trovida. Clear the session and its selected organisation, then come back
+  // without them. sso_reset stops a loop if the cookies can't be cleared.
+  if (
+    nextUrl.pathname.startsWith('/auth') &&
+    nextUrl.searchParams.get('sso') === '1' &&
+    request.cookies.get('auth') &&
+    !nextUrl.searchParams.get('sso_reset')
+  ) {
+    const fresh = new URL(nextUrl.href);
+    fresh.searchParams.set('sso_reset', '1');
+    const response = NextResponse.redirect(fresh);
+    for (const name of ['auth', 'showorg']) {
+      response.cookies.set(name, '', {
+        path: '/',
+        ...(!process.env.NOT_SECURED
+          ? {
+              secure: true,
+              httpOnly: true,
+              sameSite: false,
+            }
+          : {}),
+        maxAge: -1,
+        domain: getCookieUrlFromDomain(process.env.FRONTEND_URL!),
+      });
+    }
+    return response;
+  }
+
   // If the url is /auth and the cookie exists, redirect to /
   if (nextUrl.pathname.startsWith('/auth') && authCookie) {
     return NextResponse.redirect(new URL(`/${url}`, nextUrl.href));

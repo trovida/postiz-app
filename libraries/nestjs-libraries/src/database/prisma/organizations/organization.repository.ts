@@ -504,6 +504,27 @@ export class OrganizationRepository {
     });
   }
 
+  // Trovida SSO: a merchant's second (third…) store gets its own
+  // organisation, owned by the same Postiz user. Same trial settings as an
+  // organisation created at registration.
+  createOrgForUser(userId: string, name: string) {
+    return this._organization.model.organization.create({
+      data: {
+        name,
+        apiKey: AuthService.fixedEncryption(makeSecureId(20)),
+        allowTrial: true,
+        isTrailing: true,
+        users: {
+          create: {
+            role: Role.SUPERADMIN,
+            user: { connect: { id: userId } },
+          },
+        },
+      },
+      select: { id: true, apiKey: true },
+    });
+  }
+
   getOrgByCustomerId(customerId: string) {
     return this._organization.model.organization.findFirst({
       where: {

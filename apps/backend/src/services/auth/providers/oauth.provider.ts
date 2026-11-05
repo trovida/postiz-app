@@ -1,6 +1,7 @@
 import {
   AuthProvider,
   AuthProviderAbstract,
+  ProviderUser,
 } from '@gitroom/backend/services/auth/providers.interface';
 import { createHash, randomBytes } from 'crypto';
 
@@ -112,7 +113,7 @@ export class OauthProvider extends AuthProviderAbstract {
     return access_token;
   }
 
-  async getUser(access_token: string): Promise<{ email: string; id: string }> {
+  async getUser(access_token: string): Promise<ProviderUser> {
     const { userInfoUrl } = this.getConfig();
     const response = await fetch(`${userInfoUrl}`, {
       headers: {
@@ -126,8 +127,16 @@ export class OauthProvider extends AuthProviderAbstract {
       throw new Error(`User info request failed: ${error}`);
     }
 
-    const { email, sub: id } = await response.json();
-    return { email, id };
+    const info = await response.json();
+    return {
+      email: info.email,
+      id: info.sub,
+      storeId: info.store_id || undefined,
+      storeName: info.store_name || undefined,
+      // null means the store has no organisation yet; a missing field means
+      // Trovida couldn't say, which must not be read as "none".
+      linkedOrgId: 'postiz_org_id' in info ? info.postiz_org_id : undefined,
+    };
   }
 
   // Reports the merchant's Postiz org back to Trovida's shim

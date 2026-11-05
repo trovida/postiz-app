@@ -80,6 +80,10 @@ export class OrganizationService {
     return this._organizationRepository.getOrgsByUserId(userId);
   }
 
+  createOrgForUser(userId: string, name: string) {
+    return this._organizationRepository.createOrgForUser(userId, name);
+  }
+
   updateApiKey(orgId: string) {
     return this._organizationRepository.updateApiKey(orgId);
   }

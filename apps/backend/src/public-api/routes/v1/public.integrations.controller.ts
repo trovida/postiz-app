@@ -9,6 +9,7 @@ import {
   Post,
   Put,
   Query,
+  Req,
   UploadedFile,
   UseGuards,
   UseInterceptors,
@@ -25,6 +26,7 @@ import { FileInterceptor } from '@nestjs/platform-express';
 import { MediaService } from '@gitroom/nestjs-libraries/database/prisma/media/media.service';
 import { GetPostsDto } from '@gitroom/nestjs-libraries/dtos/posts/get.posts.dto';
 import { ChangePostStatusDto } from '@gitroom/nestjs-libraries/dtos/posts/change.post.status.dto';
+import { MemberAccessDto } from '@gitroom/nestjs-libraries/dtos/users/member.access.dto';
 import { UpdatePostSettingsDto } from '@gitroom/nestjs-libraries/dtos/posts/update.post.settings.dto';
 import {
   AuthorizationActions,
@@ -54,6 +56,7 @@ import { AdminStatsService } from '@gitroom/nestjs-libraries/database/prisma/adm
 import { OrganizationService } from '@gitroom/nestjs-libraries/database/prisma/organizations/organization.service';
 import { GetOrgActivityDto } from '@gitroom/nestjs-libraries/dtos/analytics/get.org.activity.dto';
 import dayjs from 'dayjs';
+import { Request } from 'express';
 
 @ApiTags('Public API')
 @Controller('/public/v1')
@@ -545,6 +548,28 @@ export class PublicIntegrationsController {
   ) {
     Sentry.metrics.count('public_api-request', 1);
     return this._postsService.changePostStatus(org.id, id, body.status);
+  }
+
+  // Trovida: a suspended store owner loses Postiz access to the store's
+  // organisation, and a lift restores it. Postiz sign-in JWTs never expire,
+  // so this flips UserOrganization.disabled for every membership of the
+  // organisation; AuthMiddleware drops disabled memberships on every request
+  // and refuses a session with none left. Only the organisation's own API
+  // key may do this: not an OAuth app, not a super-admin override of another
+  // organisation (x-postiz-org).
+  @Put('/trovida/member-access')
+  async setMemberAccess(
+    @GetOrgFromRequest() org: Organization,
+    @Req() req: Request,
+    @Body() body: MemberAccessDto
+  ) {
+    Sentry.metrics.count('public_api-request', 1);
+    // @ts-ignore
+    const { isOAuthApp, authOrgId } = req;
+    if (isOAuthApp || !authOrgId || authOrgId !== org.id) {
+      throw new HttpException({ msg: 'Unauthorized' }, 403);
+    }
+    return this._organizationService.setMemberAccess(org.id, body.disabled);
   }
 
   @Put('/posts/:id/release-id')

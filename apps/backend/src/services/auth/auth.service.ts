@@ -1,4 +1,8 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  ForbiddenException,
+  Injectable,
+} from '@nestjs/common';
 import { Provider, User } from '@prisma/client';
 import { CreateOrgUserDto } from '@gitroom/nestjs-libraries/dtos/auth/create.org.user.dto';
 import { LoginUserDto } from '@gitroom/nestjs-libraries/dtos/auth/login.user.dto';
@@ -15,6 +19,7 @@ import { NewsletterService } from '@gitroom/nestjs-libraries/newsletter/newslett
 import {
   isAllowedSsoProvider,
   isSsoOnly,
+  MEMBER_ACCESS_DISABLED_ERROR,
   SSO_ONLY_ERROR,
 } from '@gitroom/helpers/utils/sso.only';
 
@@ -167,6 +172,7 @@ export class AuthService {
       provider
     );
     if (user) {
+      await this.assertMemberAccess(user.id, providerUser);
       const orgId = await this.reportLogin(
         providerInstance,
         body.providerToken,
@@ -366,6 +372,7 @@ export class AuthService {
     if (checkExists) {
       // The web sign-in path for a returning user ends here, never reaching
       // loginOrRegisterProvider, so the login hook has to fire here too.
+      await this.assertMemberAccess(checkExists.id, user);
       const orgId = await this.reportLogin(
         providerInstance,
         token,
@@ -445,6 +452,33 @@ export class AuthService {
       );
     }
     return null;
+  }
+
+  /**
+   * Trovida: a suspended store owner's memberships are disabled
+   * (PUT /public/v1/trovida/member-access). Refuse the sign-in up front
+   * rather than issue a session the AuthMiddleware refuses on its first
+   * request, which bounces the browser back to sign-in with no reason given:
+   *  - a sign-in for a store whose organisation this user's membership is
+   *    disabled in;
+   *  - any sign-in when every membership the user has is disabled.
+   */
+  private async assertMemberAccess(
+    userId: string,
+    providerUser?: ProviderUser | false
+  ) {
+    const orgs = await this._organizationService.getOrgsByUserId(userId);
+    const enabled = (o: any) => o.users?.some((u: any) => !u.disabled);
+    const linkedOrgId = providerUser ? providerUser.linkedOrgId : undefined;
+    const linked = linkedOrgId
+      ? orgs.find((o: any) => o.id === linkedOrgId)
+      : undefined;
+    if (
+      (linked && !enabled(linked)) ||
+      (orgs.length > 0 && !orgs.some(enabled))
+    ) {
+      throw new ForbiddenException(MEMBER_ACCESS_DISABLED_ERROR);
+    }
   }
 
   private async jwt(user: User) {

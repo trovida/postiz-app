@@ -51,15 +51,23 @@ export function Register() {
     }
   }, []);
   const load = useCallback(async () => {
-    const { token } = await (
-      await fetch(`/auth/oauth/${provider?.toUpperCase() || 'LOCAL'}/exists`, {
+    const response = await fetch(
+      `/auth/oauth/${provider?.toUpperCase() || 'LOCAL'}/exists`,
+      {
         method: 'POST',
         body: JSON.stringify({
           code,
           state,
         }),
-      })
-    ).json();
+      }
+    );
+    // Trovida: a refused sign-in (e.g. the store owner's access is paused)
+    // used to leave the loader spinning; show the sign-in failed panel.
+    if (!response.ok) {
+      window.location.href = '/auth?error=signin_refused';
+      return;
+    }
+    const { token } = await response.json();
     if (token) {
       setCode(token);
       setShow(true);

@@ -99,7 +99,11 @@ export class AuthMiddleware implements NestMiddleware {
       const setOrg =
         organization.find((org) => org.id === orgHeader) || organization[0];
 
-      if (!organization) {
+      // No enabled membership left (e.g. Trovida suspended the store owner:
+      // PUT /public/v1/trovida/member-access): end the session. This used to
+      // test the array, which is always truthy, and only refused by accident
+      // when reading setOrg.apiKey threw.
+      if (!setOrg) {
         throw new HttpForbiddenException();
       }
 

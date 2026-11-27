@@ -634,6 +634,20 @@ export class OrganizationRepository {
     });
   }
 
+  // Trovida: every membership of the organisation, the SUPERADMIN (the store
+  // owner) included. Scoped to this organisation only, so a user's other
+  // organisations keep their own state.
+  setMemberAccess(orgId: string, disabled: boolean) {
+    return this._userOrg.model.userOrganization.updateMany({
+      where: {
+        organizationId: orgId,
+      },
+      data: {
+        disabled,
+      },
+    });
+  }
+
   getShortlinkPreference(orgId: string) {
     return this._organization.model.organization.findUnique({
       where: {

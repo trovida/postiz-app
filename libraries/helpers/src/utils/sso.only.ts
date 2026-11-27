@@ -9,5 +9,9 @@ export const SSO_ONLY_PROVIDER = 'GENERIC';
 export const SSO_ONLY_ERROR =
   'Sign in to Social publishing from your Trovida dashboard';
 
+// Trovida: the store owner's access was ended (account suspended).
+export const MEMBER_ACCESS_DISABLED_ERROR =
+  'Your access to Social publishing is paused';
+
 export const isAllowedSsoProvider = (provider?: string) =>
   !isSsoOnly() || provider?.toUpperCase() === SSO_ONLY_PROVIDER;

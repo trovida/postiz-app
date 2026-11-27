@@ -202,6 +202,14 @@ export class OrganizationService {
     );
   }
 
+  async setMemberAccess(orgId: string, disabled: boolean) {
+    const { count } = await this._organizationRepository.setMemberAccess(
+      orgId,
+      disabled
+    );
+    return { organizationId: orgId, disabled, memberships: count };
+  }
+
   getShortlinkPreference(orgId: string) {
     return this._organizationRepository.getShortlinkPreference(orgId);
   }

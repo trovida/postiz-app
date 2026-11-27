@@ -42,7 +42,8 @@
     "docker-create": "./var/docker/docker-create.sh",
     "postinstall": "pnpm run prisma-generate",
     "test": "jest --coverage --detectOpenHandles --reporters=default --reporters=jest-junit",
-    "test:frontend": "jest --config apps/frontend/jest.config.ts"
+    "test:frontend": "jest --config apps/frontend/jest.config.ts",
+    "test:backend": "jest --config apps/backend/jest.config.ts --runInBand"
   },
   "dependencies": {
     "@ag-ui/mastra": "^1.1.4",

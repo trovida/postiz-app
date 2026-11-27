@@ -72,6 +72,12 @@ describe('AuthService — Trovida sign-in with a disabled membership', () => {
     await expectRefused(signIn());
   });
 
+  it('refuses a sign-in for a suspended organisation even through an enabled membership', async () => {
+    orgs.getOrgsByUserId.mockResolvedValue([{ id: 'org-store', apiKey: 'k', trovidaSuspendedAt: new Date(), users: member(false) }]);
+    provider.getUser.mockResolvedValue({ id: 'sub', email: 'o@x.test', storeId: 's1', linkedOrgId: 'org-store' });
+    await expectRefused(signIn());
+  });
+
   it('refuses a sign-in with no store (older Trovida) when every membership is disabled', async () => {
     orgs.getOrgsByUserId.mockResolvedValue([{ id: 'org-store', apiKey: 'k', users: member(true) }]);
     provider.getUser.mockResolvedValue({ id: 'sub', email: 'o@x.test' });

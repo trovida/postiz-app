@@ -57,6 +57,10 @@ import { OrganizationService } from '@gitroom/nestjs-libraries/database/prisma/o
 import { GetOrgActivityDto } from '@gitroom/nestjs-libraries/dtos/analytics/get.org.activity.dto';
 import dayjs from 'dayjs';
 import { Request } from 'express';
+import {
+  isTrovidaMemberAccessConfigured,
+  isTrovidaMemberAccessRequest,
+} from '@gitroom/nestjs-libraries/services/trovida.member.access';
 
 @ApiTags('Public API')
 @Controller('/public/v1')
@@ -550,13 +554,14 @@ export class PublicIntegrationsController {
     return this._postsService.changePostStatus(org.id, id, body.status);
   }
 
-  // Trovida: a suspended store owner loses Postiz access to the store's
-  // organisation, and a lift restores it. Postiz sign-in JWTs never expire,
-  // so this flips UserOrganization.disabled for every membership of the
-  // organisation; AuthMiddleware drops disabled memberships on every request
-  // and refuses a session with none left. Only the organisation's own API
-  // key may do this: not an OAuth app, not a super-admin override of another
-  // organisation (x-postiz-org).
+  // Trovida: suspending a store owner ends the organisation's Postiz access
+  // (web sessions, API key, OAuth apps, MCP, publishing) and a lift restores
+  // it. Needs the Trovida secret (TROVIDA_MEMBER_ACCESS_KEY, header
+  // x-trovida-member-access-key) as well as the organisation's API key: the
+  // owner can read the API key, so the key alone must not lift a suspension.
+  // Fails closed (503) while the secret is not configured. The API key only
+  // picks the organisation: not an OAuth app, not a super-admin override of
+  // another organisation (x-postiz-org).
   @Put('/trovida/member-access')
   async setMemberAccess(
     @GetOrgFromRequest() org: Organization,
@@ -564,6 +569,12 @@ export class PublicIntegrationsController {
     @Body() body: MemberAccessDto
   ) {
     Sentry.metrics.count('public_api-request', 1);
+    if (!isTrovidaMemberAccessConfigured()) {
+      throw new HttpException({ msg: 'Not available' }, 503);
+    }
+    if (!isTrovidaMemberAccessRequest(req.headers)) {
+      throw new HttpException({ msg: 'Unauthorized' }, 403);
+    }
     // @ts-ignore
     const { isOAuthApp, authOrgId } = req;
     if (isOAuthApp || !authOrgId || authOrgId !== org.id) {

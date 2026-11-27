@@ -21,6 +21,9 @@ model Organization {
   allowTrial          Boolean              @default(false)
   isTrailing          Boolean              @default(false)
   shortlink           ShortLinkPreference  @default(ASK)
+  // Trovida: set while the store owner is suspended in Trovida
+  // (PUT /public/v1/trovida/member-access); every access path refuses the org.
+  trovidaSuspendedAt  DateTime?
   autoPost            AutoPost[]
   Comments            Comments[]
   credits             Credits[]
@@ -139,15 +142,18 @@ model UsedCodes {
 }
 
 model UserOrganization {
-  id             String       @id @default(uuid())
-  userId         String
-  organizationId String
-  disabled       Boolean      @default(false)
-  role           Role         @default(USER)
-  createdAt      DateTime     @default(now())
-  updatedAt      DateTime     @updatedAt
-  organization   Organization @relation(fields: [organizationId], references: [id])
-  user           User         @relation(fields: [userId], references: [id])
+  id                String       @id @default(uuid())
+  userId            String
+  organizationId    String
+  disabled          Boolean      @default(false)
+  // Trovida: this membership was disabled by a Trovida suspension, so a lift
+  // re-enables it (and only it; an admin-disabled member stays disabled).
+  disabledByTrovida Boolean      @default(false)
+  role              Role         @default(USER)
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+  organization      Organization @relation(fields: [organizationId], references: [id])
+  user              User         @relation(fields: [userId], references: [id])
 
   @@unique([userId, organizationId])
   @@index([disabled])

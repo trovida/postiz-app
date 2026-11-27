@@ -460,7 +460,7 @@ export class AuthService {
    * rather than issue a session the AuthMiddleware refuses on its first
    * request, which bounces the browser back to sign-in with no reason given:
    *  - a sign-in for a store whose organisation this user's membership is
-   *    disabled in;
+   *    disabled in, or that is suspended;
    *  - any sign-in when every membership the user has is disabled.
    */
   private async assertMemberAccess(
@@ -468,7 +468,8 @@ export class AuthService {
     providerUser?: ProviderUser | false
   ) {
     const orgs = await this._organizationService.getOrgsByUserId(userId);
-    const enabled = (o: any) => o.users?.some((u: any) => !u.disabled);
+    const enabled = (o: any) =>
+      !o.trovidaSuspendedAt && o.users?.some((u: any) => !u.disabled);
     const linkedOrgId = providerUser ? providerUser.linkedOrgId : undefined;
     const linked = linkedOrgId
       ? orgs.find((o: any) => o.id === linkedOrgId)

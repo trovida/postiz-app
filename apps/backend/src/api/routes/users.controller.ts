@@ -254,6 +254,11 @@ export class UsersController {
   @Post('/api-key/rotate')
   @CheckPolicies([AuthorizationActions.Create, Sections.ADMIN])
   async rotateApiKey(@GetOrgFromRequest() organization: Organization) {
+    // Trovida: Trovida holds this key to lift a suspension; never rotate it
+    // while the organisation is suspended
+    if (await this._orgService.isTrovidaSuspended(organization.id)) {
+      throw new HttpException({ msg: 'Organization suspended' }, 403);
+    }
     return this._orgService.updateApiKey(organization.id);
   }
 

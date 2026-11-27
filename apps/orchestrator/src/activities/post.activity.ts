@@ -24,6 +24,7 @@ import {
   postId as postIdSearchParam,
 } from '@gitroom/nestjs-libraries/temporal/temporal.search.attribute';
 import { SubscriptionService } from '@gitroom/nestjs-libraries/database/prisma/subscriptions/subscription.service';
+import { OrganizationService } from '@gitroom/nestjs-libraries/database/prisma/organizations/organization.service';
 import {
   setHeartbeatDetails,
   withHeartbeat,
@@ -103,7 +104,8 @@ export class PostActivity {
     private _refreshIntegrationService: RefreshIntegrationService,
     private _webhookService: WebhooksService,
     private _temporalService: TemporalService,
-    private _subscriptionService: SubscriptionService
+    private _subscriptionService: SubscriptionService,
+    private _organizationService: OrganizationService
   ) {}
 
   @ActivityMethod()
@@ -153,6 +155,10 @@ export class PostActivity {
 
   @ActivityMethod()
   async getPost(orgId: string, postId: string) {
+    // Trovida: nothing publishes while the store owner is suspended
+    if (await this._organizationService.isTrovidaSuspended(orgId)) {
+      return false;
+    }
     if (process.env.STRIPE_SECRET_KEY) {
       const subscription = await this._subscriptionService.getSubscription(
         orgId
@@ -171,6 +177,11 @@ export class PostActivity {
 
   @ActivityMethod()
   async getPostsList(orgId: string, postId: string) {
+    // Trovida: checked again here, after the scheduling sleep, so a post
+    // scheduled before the suspension doesn't publish during it
+    if (await this._organizationService.isTrovidaSuspended(orgId)) {
+      return [];
+    }
     if (process.env.STRIPE_SECRET_KEY) {
       const subscription = await this._subscriptionService.getSubscription(
         orgId

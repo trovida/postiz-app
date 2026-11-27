@@ -203,11 +203,27 @@ export class OrganizationService {
   }
 
   async setMemberAccess(orgId: string, disabled: boolean) {
-    const { count } = await this._organizationRepository.setMemberAccess(
-      orgId,
-      disabled
-    );
-    return { organizationId: orgId, disabled, memberships: count };
+    if (disabled) {
+      await this._organizationRepository.suspendForTrovida(orgId);
+    } else {
+      await this._organizationRepository.liftTrovidaSuspension(orgId);
+    }
+    const suspendedAt =
+      await this._organizationRepository.getTrovidaSuspendedAt(orgId);
+    const memberships =
+      await this._organizationRepository.countTrovidaDisabledMemberships(
+        orgId
+      );
+    return {
+      organizationId: orgId,
+      disabled: !!suspendedAt,
+      suspendedAt,
+      memberships,
+    };
+  }
+
+  async isTrovidaSuspended(orgId: string) {
+    return !!(await this._organizationRepository.getTrovidaSuspendedAt(orgId));
   }
 
   getShortlinkPreference(orgId: string) {

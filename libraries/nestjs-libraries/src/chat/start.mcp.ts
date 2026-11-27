@@ -10,6 +10,7 @@ import { createOAuthMiddleware } from './oauth-middleware';
 import { UPLOAD_WIDGET_URI, uploadWidgetHtml } from '@gitroom/nestjs-libraries/chat/ui/upload.widget';
 import { CLIPPING_WIDGET_URI, clippingWidgetHtml } from '@gitroom/nestjs-libraries/chat/ui/clipping.widget';
 import { UploadFactory } from '@gitroom/nestjs-libraries/upload/upload.factory';
+import { isTrovidaSuspended } from '@gitroom/nestjs-libraries/services/trovida.member.access';
 const fixAcceptHeader = (req: Request) => {
   const value = 'application/json, text/event-stream';
   req.headers.accept = value;
@@ -35,13 +36,18 @@ export const startMcp = async (app: INestApplication) => {
   const oauthService = app.get(OAuthService, { strict: false });
   const loadToolsService = app.get(LoadToolsService, { strict: false });
 
+  // Trovida: an organisation whose store owner is suspended in Trovida
+  // resolves to nothing, so its API key and OAuth apps can't reach MCP.
   const resolveAuth = async (token: string) => {
     if (token.startsWith('pos_')) {
       const authorization = await oauthService.getOrgByOAuthToken(token);
-      if (!authorization) return null;
+      if (!authorization || isTrovidaSuspended(authorization.organization)) {
+        return null;
+      }
       return authorization.organization;
     }
-    return organizationService.getOrgByApiKey(token);
+    const org = await organizationService.getOrgByApiKey(token);
+    return isTrovidaSuspended(org) ? null : org;
   };
 
   const mastra = await mastraService.mastra();
@@ -386,6 +392,12 @@ export const startMcp = async (app: INestApplication) => {
       return;
     }
 
+    // @ts-ignore
+    if (isTrovidaSuspended(req.auth)) {
+      res.status(403).send('Organization suspended');
+      return;
+    }
+
     const url = new URL(
       `/mcp/${req.params.id}`,
       process.env.NEXT_PUBLIC_BACKEND_URL
@@ -427,6 +439,12 @@ export const startMcp = async (app: INestApplication) => {
     // @ts-ignore
     if (!req.auth) {
       res.status(400).send('Invalid API Key');
+      return;
+    }
+
+    // @ts-ignore
+    if (isTrovidaSuspended(req.auth)) {
+      res.status(403).send('Organization suspended');
       return;
     }
 

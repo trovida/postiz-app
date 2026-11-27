@@ -5,6 +5,7 @@ import { OrganizationService } from '@gitroom/nestjs-libraries/database/prisma/o
 import { OAuthService } from '@gitroom/nestjs-libraries/database/prisma/oauth/oauth.service';
 import { HttpForbiddenException } from '@gitroom/nestjs-libraries/services/exception.filter';
 import { setSentryUserContext } from '@gitroom/nestjs-libraries/sentry/initialize.sentry';
+import { isTrovidaMemberAccessRequest } from '@gitroom/nestjs-libraries/services/trovida.member.access';
 
 @Injectable()
 export class PublicAuthMiddleware implements NestMiddleware {
@@ -97,6 +98,20 @@ export class PublicAuthMiddleware implements NestMiddleware {
         this._logger.log(
           `Organization override performed by organization ${org.id}: acting as ${overrideOrg.id} on ${req.method} ${req.path}`
         );
+      }
+
+      // Trovida: while the store owner is suspended, the organisation's API
+      // key and OAuth apps are refused; only Trovida itself (its secret) gets
+      // through, to pause posts and to lift the suspension.
+      if (
+        // @ts-ignore
+        req.org.trovidaSuspendedAt &&
+        !isTrovidaMemberAccessRequest(req.headers)
+      ) {
+        res
+          .status(HttpStatus.FORBIDDEN)
+          .json({ msg: 'Organization suspended' });
+        return;
       }
     } catch (err) {
       throw new HttpForbiddenException();

@@ -95,7 +95,10 @@ export class AuthMiddleware implements NestMiddleware {
       delete user.password;
       const organization = (
         await this._organizationService.getOrgsByUserId(user.id)
-      ).filter((f) => !f.users[0].disabled);
+      )
+        // Trovida: a disabled membership, or an organisation suspended in
+        // Trovida (PUT /public/v1/trovida/member-access), is not usable
+        .filter((f) => !f.users[0].disabled && !f.trovidaSuspendedAt);
       const setOrg =
         organization.find((org) => org.id === orgHeader) || organization[0];
 

@@ -627,6 +627,9 @@ export class OrganizationRepository {
         role: {
           not: Role.SUPERADMIN,
         },
+        // Trovida: a billing change never re-enables (or takes over) a
+        // membership a Trovida suspension disabled; the lift restores it
+        disabledByTrovida: false,
       },
       data: {
         disabled: disable,
@@ -634,17 +637,44 @@ export class OrganizationRepository {
     });
   }
 
-  // Trovida: every membership of the organisation, the SUPERADMIN (the store
-  // owner) included. Scoped to this organisation only, so a user's other
-  // organisations keep their own state.
-  setMemberAccess(orgId: string, disabled: boolean) {
-    return this._userOrg.model.userOrganization.updateMany({
-      where: {
-        organizationId: orgId,
-      },
-      data: {
-        disabled,
-      },
+  // Trovida suspension. The organisation flag goes on first (it closes every
+  // access path at once) and comes off last; each step is idempotent, so a
+  // retry after a partial failure converges. Memberships: the SUPERADMIN (the
+  // store owner) included, this organisation only; a member an admin had
+  // already disabled is left alone and stays disabled after the lift.
+  async suspendForTrovida(orgId: string) {
+    await this._organization.model.organization.updateMany({
+      where: { id: orgId, trovidaSuspendedAt: null },
+      data: { trovidaSuspendedAt: new Date() },
+    });
+    await this._userOrg.model.userOrganization.updateMany({
+      where: { organizationId: orgId, disabled: false },
+      data: { disabled: true, disabledByTrovida: true },
+    });
+  }
+
+  async liftTrovidaSuspension(orgId: string) {
+    await this._userOrg.model.userOrganization.updateMany({
+      where: { organizationId: orgId, disabledByTrovida: true },
+      data: { disabled: false, disabledByTrovida: false },
+    });
+    await this._organization.model.organization.updateMany({
+      where: { id: orgId },
+      data: { trovidaSuspendedAt: null },
+    });
+  }
+
+  async getTrovidaSuspendedAt(orgId: string) {
+    const org = await this._organization.model.organization.findUnique({
+      where: { id: orgId },
+      select: { trovidaSuspendedAt: true },
+    });
+    return org?.trovidaSuspendedAt ?? null;
+  }
+
+  countTrovidaDisabledMemberships(orgId: string) {
+    return this._userOrg.model.userOrganization.count({
+      where: { organizationId: orgId, disabledByTrovida: true },
     });
   }
 

@@ -2,7 +2,7 @@
 
 import React, { ReactNode, useCallback, useEffect } from 'react';
 import { Logo } from '@gitroom/frontend/components/new-layout/logo';
-import { Inter_Tight } from 'next/font/google';
+import { interTight } from '@gitroom/frontend/fonts/inter-tight';
 const ModeComponent = dynamic(
   () => import('@gitroom/frontend/components/layout/mode.component'),
   {
@@ -45,12 +45,6 @@ import { TrialTracker } from '@gitroom/frontend/components/layout/gtm.component'
 import { setSentryUser } from '@gitroom/react/sentry/initialize.sentry.client';
 import { useT } from '@gitroom/react/translation/get.transation.service.client';
 
-// Trovida: Inter Tight, Trovida's body font (ruling 3, 2026-10-17).
-const interTight = Inter_Tight({
-  weight: ['400', '500', '600', '700'],
-  subsets: ['latin'],
-  variable: '--font-inter-tight',
-});
 
 export const LayoutComponent = ({ children }: { children: ReactNode }) => {
   const fetch = useFetch();

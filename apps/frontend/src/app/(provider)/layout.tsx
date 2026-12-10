@@ -6,17 +6,11 @@ import 'react-tooltip/dist/react-tooltip.css';
 import '@copilotkit/react-ui/styles.css';
 import LayoutContext from '@gitroom/frontend/components/layout/layout.context';
 import { ReactNode } from 'react';
-import { Inter_Tight } from 'next/font/google';
+import { interTight } from '@gitroom/frontend/fonts/inter-tight';
 import clsx from 'clsx';
 import { VariableContextComponent } from '@gitroom/react/helpers/variable.context';
 import UtmSaver from '@gitroom/helpers/utils/utm.saver';
 
-// Trovida: Inter Tight, Trovida's body font (ruling 3, 2026-10-17).
-const interTight = Inter_Tight({
-  weight: ['400', '500', '600', '700'],
-  subsets: ['latin'],
-  variable: '--font-inter-tight',
-});
 
 export default async function AppLayout({ children }: { children: ReactNode }) {
   return (
